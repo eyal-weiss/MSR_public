@@ -1,0 +1,684 @@
+{
+  "description": "Configuration options and default values for MSR Motion Planning Simulator",
+  "version": "1.0",
+  "default_values": {
+    "run_parameters": {
+      "planner": "Astar",
+      "Astar_weight": 5,
+      "heuristic_Astar_weight": 1.0,
+      "Astar_heuristic": "ObstacleAware",
+      "mhastar_anchor_heuristic": "Euclidean",
+      "mhastar_inadmissible_heuristics": ["PartialAbstraction"],
+      "mhastar_heuristic_weight": 1.0,
+      "max_nodes": 10000000,
+      "max_memory_mb": 25000,
+      "max_runtime_seconds": 300,
+      "logging_level": "INFO",
+      "save_path": true,
+      "save_animation": true,
+      "use_cpp": true,
+      "compile_cpp": false,
+      "use_custom_waypoints": false,
+      "random_seed": 42,
+      "validate_result": false,
+      "collision_cache_flag": true,
+      "beam_search_open_list_size": 100,
+      "use_macro_actions": false,
+      "euclidean_global_heuristic_lookahead": 1,
+      "relative_move_actuator_cost": 1.0,
+      "lazy_collision_detection": true,
+      "anytime_search": false,
+      "anytime_initial_weight": 10.0,
+      "use_automatic_subgoals": true,
+      "segment_timeout_seconds": 15,
+      "use_progressive_restriction": false,
+      "active_links_margin": 2.1
+    },
+    "waypoints": [],
+    "robot": {
+      "type": "MSR_Kinematic_Model",
+      "use_dynamic_model": false,
+      "number_of_links": 30,
+      "scale": 1,
+      "base_position": [0, 0, 0],
+      "base_orientation": [1, 0, 0],
+      "initial_state": null,
+      "initial_actuator_link": 0,
+      "initial_actuator_right": true,
+      "bent_link_angle_rad": 0.21,
+      "l_dyn": 15,
+      "l_stat": 35,
+      "r_max": 10,
+      "r_min": 8,
+      "actuator_bend_delta": -40,
+      "actuator_actuation_length": 125,
+      "simplified_actuator": true
+    },
+    "environment": {
+      "type": "TwoDimEnvironment",
+      "clearance": 1,
+      "borders": [-100, 1200, -480, 400],
+      "obstacles": [],
+      "quick_collision_detection": true
+    },
+    "goal": {
+      "position": [0, 0, 0],
+      "orientation": [1, 0, 0],
+      "tolerance_radius": 26,
+      "orientation_tolerance_rad": 0.22
+    },
+    "roadmap": {
+      "use_roadmap": false,
+      "solve_for_roadmap": false,
+      "visualize_roadmap": false,
+      "step_size": 1.0,
+      "max_bends": 20,
+      "use_obstacle_vertices": true,
+      "discretize_obstacle_orientations": false,
+      "allow_dynamic_nodes": false,
+      "roadmap_tolerance_scale": 2.0
+    },
+    "partial_abstraction": {
+      "number_of_links": 2,
+      "check_end_effector": true,
+      "randomly_select_link": true,
+      "reselect_links_every_call": true,
+      "astar_weight": 1.0,
+      "max_nodes": 100000,
+      "collision_cache_enabled": true
+    },
+    "parallel_parameters": {
+      "use_parallel_runner": false,
+      "execution_threads": 4
+    }
+  },
+  "run_configuration": {
+    "planner": {
+      "type": "dropdown",
+      "label": "Planner",
+      "default": "Astar",
+      "options": [
+        "Astar",
+        "MHAstar",
+        "BeamSearch",
+        "RRT"
+      ],
+      "description": "Motion planning algorithm to use"
+    },
+    "heuristic": {
+      "type": "dropdown",
+      "label": "Heuristic",
+      "default": "Euclidean",
+      "options": [
+        "Euclidean",
+        "ObstacleAware",
+        "Euclidean_Global",
+        "MSRPoint",
+        "Arc",
+        "Potential",
+        "PartialAbstraction"
+      ],
+      "description": "Heuristic function for A* search"
+    },
+    "use_dynamic_model": {
+      "type": "checkbox",
+      "label": "Use Dynamic Model",
+      "default": false,
+      "description": "Enable physics-based dynamics simulation with ROS service (requires ROS dynamic model to be running). When true, motion planning uses dynamic model for state transitions instead of kinematic model."
+    },
+    "weight": {
+      "type": "number",
+      "label": "A* Weight",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 10.0,
+      "step": 0.1,
+      "description": "Weight factor for weighted A* (1.0 = optimal, >1.0 = faster but suboptimal)"
+    },
+    "heuristic_Astar_weight": {
+      "type": "number",
+      "label": "Heuristic A* Weight",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 10.0,
+      "step": 0.1,
+      "description": "Weight factor for heuristic A* in partial abstraction (1.0 = optimal, >1.0 = faster but suboptimal)"
+    },
+    "log_level": {
+      "type": "dropdown",
+      "label": "Log Level",
+      "default": "INFO",
+      "options": [
+        "DEBUG",
+        "INFO",
+        "WARNING",
+        "ERROR"
+      ],
+      "description": "Logging verbosity level"
+    },
+    "max_nodes": {
+      "type": "number",
+      "label": "Max Nodes",
+      "default": 10000000,
+      "min": 1000,
+      "max": 1000000000,
+      "description": "Maximum number of nodes to expand during search"
+    },
+    "max_memory_mb": {
+      "type": "number",
+      "label": "Max Memory (MB)",
+      "default": 4000,
+      "min": 100,
+      "max": 64000,
+      "step": 100,
+      "description": "Maximum memory usage in megabytes for C++ planner (0 = unlimited). Search stops if this limit is exceeded."
+    },
+    "max_runtime_seconds": {
+      "type": "number",
+      "label": "Max Runtime (seconds)",
+      "default": 300,
+      "min": 0,
+      "max": 86400,
+      "step": 10,
+      "description": "Maximum runtime in seconds for C++ planner (0 = unlimited). Search stops if this limit is exceeded. Default is 300 seconds (5 minutes)."
+    },
+    "save_results": {
+      "type": "checkbox",
+      "label": "Save Results",
+      "default": true,
+      "description": "Save planning results to file"
+    },
+    "save_animation": {
+      "type": "checkbox",
+      "label": "Save Animation (GIF)",
+      "default": true,
+      "description": "Generate and save animation of the planned path"
+    },
+    "use_cpp": {
+      "type": "checkbox",
+      "label": "Use C++ Planner",
+      "default": false,
+      "description": "Use C++ implementation of the planner (faster)"
+    },
+    "compile_cpp": {
+      "type": "checkbox",
+      "label": "Compile C++ Before Run",
+      "default": false,
+      "description": "Compile C++ code before running. If false, uses existing executable if available, otherwise compiles automatically"
+    },
+    "mhastar_anchor_heuristic": {
+      "type": "dropdown",
+      "label": "MHA* Anchor Heuristic",
+      "default": "Euclidean",
+      "options": [
+        "Euclidean",
+        "MSRPoint",
+        "Arc",
+        "Potential",
+        "PartialAbstraction"
+      ],
+      "description": "Anchor heuristic for MHA* search"
+    },
+    "mhastar_inadmissible_heuristics": {
+      "type": "array",
+      "label": "MHA* Inadmissible Heuristics",
+      "default": ["PartialAbstraction"],
+      "options": [
+        "Euclidean",
+        "MSRPoint",
+        "Arc",
+        "Potential",
+        "PartialAbstraction"
+      ],
+      "description": "Array of inadmissible heuristics to use with MHA* (can select multiple)"
+    },
+    "mhastar_heuristic_weight": {
+      "type": "number",
+      "label": "MHA* Heuristic Weight",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 10.0,
+      "step": 0.1,
+      "description": "Weight factor for MHA* inadmissible heuristics (1.0 = optimal, >1.0 = faster but suboptimal)"
+    },
+    "random_seed": {
+      "type": "number",
+      "label": "Random Seed",
+      "default": 42,
+      "min": 0,
+      "max": 2147483647,
+      "step": 1,
+      "description": "Random seed for deterministic random number generation. Used for random link selection in partial abstraction and any other randomized algorithms. Setting the same seed ensures reproducible results across runs."
+    },
+    "validate_result": {
+      "type": "checkbox",
+      "label": "Validate Result",
+      "default": false,
+      "description": "Validate the solution path by re-checking all states and edges with full collision detection (no partial abstraction). Outputs Validation_Test: True (valid), False (collision detected), or NaN (validation disabled). Does not affect the planning process itself."
+    },
+    "collision_cache_flag": {
+      "type": "checkbox",
+      "label": "Enable Collision Cache",
+      "default": true,
+      "description": "Control whether collision detection uses caching. When true (default), collision detection will check the cache before performing full collision checks and store results for faster repeated checks. When false, cache checking and storing are both disabled."
+    },
+    "beam_search_open_list_size": {
+      "type": "number",
+      "label": "Beam Search Open List Size",
+      "default": 100,
+      "min": 1,
+      "max": 100000,
+      "step": 1,
+      "description": "Maximum size of the open list for Beam Search planner. Limits the number of nodes kept in the open list at any time. Larger values explore more of the search space but use more memory. Only applies when planner is set to BeamSearch."
+    },
+    "use_macro_actions": {
+      "type": "checkbox",
+      "label": "Use Macro Actions",
+      "default": false,
+      "description": "Use macro actions instead of primitive actions for search. Macro actions are sequences of primitive actions (e.g., MF(3)->B means move forward 3 times then bend). This significantly increases the branching factor but can find solutions faster. Maximum repetitions are automatically set based on the number of links in the robot."
+    },
+    "euclidean_global_heuristic_lookahead": {
+      "type": "number",
+      "label": "Euclidean Global Lookahead",
+      "default": 1,
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "description": "Lookahead depth for the Euclidean_Global heuristic. Determines how many actuator moves forward/backward to consider when computing the heuristic. A lookahead of N considers all contracted links within N positions of the current actuator position, computing the minimum of (move_cost + action_cost + euclidean_heuristic) for each possible action (Extend, Bend, Orient+Bend). Only used when heuristic is set to 'Euclidean_Global'."
+    },
+    "relative_move_actuator_cost": {
+      "type": "number",
+      "label": "Relative Move Actuator Cost",
+      "default": 1.0,
+      "min": 0.0,
+      "max": 100.0,
+      "step": 0.1,
+      "description": "Relative cost multiplier for actuator actions (MF, MB, O). The cost of these actions is calculated as relative_move_actuator_cost * move_cost. A value of 1.0 means actuator actions have the same cost as other actions. A value of 0.5 makes actuator actions half the cost. Higher values make moving the actuator more expensive, encouraging solutions with fewer actuator movements."
+    },
+    "lazy_collision_detection": {
+      "type": "checkbox",
+      "label": "Lazy Collision Detection",
+      "default": true,
+      "description": "Defer collision detection from successor generation to node expansion (pop time). This saves collision checks for nodes that are generated but never expanded, potentially improving performance on obstacle-heavy scenarios. May increase memory usage since more nodes are added to the open list."
+    },
+    "anytime_search": {
+      "type": "checkbox",
+      "label": "Anytime Search",
+      "default": false,
+      "description": "Enable Anytime Weighted A*. Starts with a high weight for fast initial solution, then progressively lowers the weight to find better solutions within the time budget. Each iteration prunes using the incumbent cost."
+    },
+    "anytime_initial_weight": {
+      "type": "number",
+      "label": "Anytime Initial Weight",
+      "default": 10.0,
+      "min": 1.0,
+      "max": 100.0,
+      "step": 1.0,
+      "description": "Initial weight for Anytime Weighted A*. The weight schedule halves geometrically: [w, w/2, w/4, ..., 1.0]. Higher values find initial solutions faster but with worse quality. Only used when Anytime Search is enabled."
+    },
+    "use_automatic_subgoals": {
+      "type": "checkbox",
+      "label": "Use Automatic Subgoals",
+      "default": true,
+      "description": "Automatically decompose the problem into subgoals using visibility graph routing. Computes the VG shortest path from robot tip to goal, shifts intermediate waypoints to passage midpoints for maximum clearance, then solves each segment with the hierarchical planner."
+    },
+    "segment_timeout_seconds": {
+      "type": "number",
+      "label": "Segment Timeout (seconds)",
+      "default": 15,
+      "min": 0,
+      "max": 3600,
+      "step": 1,
+      "description": "Per-segment timeout for hierarchical planning with adaptive refinement. When a segment times out, the planner backtracks and redistributes subgoals along a straight line to try alternative routes. Set to 0 to disable refinement (uses full max_runtime_seconds per segment, no backtracking). Only used with automatic subgoals or custom waypoints."
+    },
+    "use_progressive_restriction": {
+      "type": "checkbox",
+      "label": "Use Progressive Restriction",
+      "default": false,
+      "description": "Enable progressive actuator range restriction with granular phase stepping. For each segment, computes how many tip-end links are needed based on distance, then tries progressively wider ranges (atomic_size, 2x, 3x, ..., full) with equal time per phase. Only used with automatic subgoals or custom waypoints."
+    },
+    "active_links_margin": {
+      "type": "number",
+      "label": "Active Links Margin",
+      "default": 2.1,
+      "min": 1.0,
+      "max": 10.0,
+      "step": 0.1,
+      "description": "Multiplicative margin for progressive actuator range restriction. Controls how many links are considered 'active' per segment. Higher values = more conservative (more links active). Only used when progressive restriction is enabled."
+    }
+  },
+  "waypoints_parameters": {
+    "use_custom_waypoints": {
+      "type": "checkbox",
+      "label": "Use Custom Waypoints",
+      "default": false,
+      "description": "Enable custom waypoint-based planning. When true, uses hierarchical motion planner to solve for waypoints sequentially. Roadmap is generated with waypoints, start, and goal only (ignores obstacle vertices logic)."
+    },
+    "waypoints": {
+      "type": "array",
+      "label": "Waypoints",
+      "default": [],
+      "description": "List of waypoint poses for custom waypoint planning. Each waypoint is a tuple representing a pose: [[position_x, position_y, position_z], [orientation_x, orientation_y, orientation_z]]. Example: [[[100, 50, 0], [1, 0, 0]], [[200, 100, 0], [0, 1, 0]]]. Robot will visit waypoints sequentially from start to goal. Only used when use_custom_waypoints is true."
+    }
+  },
+  "robot_parameters": {
+    "type": {
+      "type": "dropdown",
+      "label": "Robot Type",
+      "default": "MSR_Kinematic_Model",
+      "options": ["MSR_Kinematic_Model", "MSR_Dynamic_Model", "MSR_Partial_Abstraction", "MSR_No_Actuator", "MSR_Actuator_Only", "PointRobot"],
+      "description": "Type of robot model to use. MSR_Dynamic_Model requires ROS dynamic model service. MSR_Partial_Abstraction uses partial abstraction for collision detection. MSR_Actuator_Only has no actuator movement - actions are C (free), E, BL, BR applied sequentially."
+    },
+    "use_dynamic_model": {
+      "type": "checkbox",
+      "label": "Use Dynamic Model",
+      "default": false,
+      "description": "Enable physics-based dynamics simulation with ROS service (requires ROS dynamic model to be running). This flag controls whether to use the ROS dynamic model service for state transitions."
+    },
+    "number_of_links": {
+      "type": "number",
+      "label": "Number of Links",
+      "default": 30,
+      "min": 1,
+      "max": 100,
+      "description": "Number of links in the MSR robot"
+    },
+    "scale": {
+      "type": "number",
+      "label": "Scale",
+      "default": 1,
+      "min": 0.1,
+      "max": 10,
+      "step": 0.1,
+      "description": "Scaling factor for the robot"
+    },
+    "base_position": {
+      "type": "array",
+      "label": "Base Position [x, y, z]",
+      "default": [0, 0, 0],
+      "description": "Initial position of the robot base"
+    },
+    "base_orientation": {
+      "type": "array",
+      "label": "Base Orientation [x, y, z]",
+      "default": [1, 0, 0],
+      "description": "Initial orientation vector of the robot base"
+    },
+    "initial_state": {
+      "type": "array",
+      "label": "Initial State",
+      "default": null,
+      "description": "Initial link states. Can be: 1) Array of strings ['C', 'E', 'BR', 'BL'...], 2) Array of tuples [['C', 0, 0.0], ['E', 5, 0.1]...] where each tuple is [state, delta_length, delta_orientation], or 3) null for all contracted. Examples: ['C', 'C', 'E', 'BR'] or [['C', 0, 0.0], ['E', 5, 0.1], ['BR', 0, 0.05]]"
+    },
+    "initial_actuator_link": {
+      "type": "number",
+      "label": "Initial Actuator Link",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "description": "Initial position of the actuator (which link it is at). Default is 0 (at the start of the robot). Note: initial_state only specifies link states, not actuator position, so this parameter is always used to initialize the actuator."
+    },
+    "initial_actuator_right": {
+      "type": "checkbox",
+      "label": "Initial Actuator Right",
+      "default": true,
+      "description": "Initial orientation of the actuator. When true, actuator is oriented right; when false, actuator is oriented left. Default is true (right). Note: initial_state only specifies link states, not actuator orientation, so this parameter is always used to initialize the actuator."
+    },
+    "bent_link_angle_rad": {
+      "type": "number",
+      "label": "Bent Link Angle (rad)",
+      "default": 0.21,
+      "min": 0,
+      "max": 1.57,
+      "step": 0.01,
+      "description": "Bending angle of links in radians"
+    },
+    "l_dyn": {
+      "type": "number",
+      "label": "L Dynamic",
+      "default": 15,
+      "min": 0,
+      "description": "Dynamic length parameter"
+    },
+    "l_stat": {
+      "type": "number",
+      "label": "L Static",
+      "default": 35,
+      "min": 0,
+      "description": "Static length parameter"
+    },
+    "r_max": {
+      "type": "number",
+      "label": "R Max",
+      "default": 10,
+      "min": 0,
+      "description": "Maximum radius parameter"
+    },
+    "r_min": {
+      "type": "number",
+      "label": "R Min",
+      "default": 8,
+      "min": 0,
+      "description": "Minimum radius parameter"
+    },
+    "actuator_bend_delta": {
+      "type": "number",
+      "label": "Actuator Bend Delta",
+      "default": -40,
+      "description": "Actuator bending offset parameter"
+    },
+    "actuator_actuation_length": {
+      "type": "number",
+      "label": "Actuator Actuation Length",
+      "default": 125,
+      "min": 0,
+      "description": "Length parameter for actuator actuation"
+    },
+    "simplified_actuator": {
+      "type": "checkbox",
+      "label": "Simplified Actuator",
+      "default": true,
+      "description": "Use simplified actuator model"
+    }
+  },
+  "environment_parameters": {
+    "type": {
+      "type": "dropdown",
+      "label": "Environment Type",
+      "default": "TwoDimEnvironment",
+      "options": ["TwoDimEnvironment"],
+      "description": "Type of environment"
+    },
+    "clearance": {
+      "type": "number",
+      "label": "Clearance",
+      "default": 1,
+      "min": 0,
+      "description": "Minimum clearance from obstacles"
+    },
+    "borders": {
+      "type": "array",
+      "label": "Environment Borders [xmin, xmax, ymin, ymax]",
+      "default": [-100, 1200, -480, 400],
+      "description": "Boundaries of the environment"
+    },
+    "obstacles": {
+      "type": "array",
+      "label": "Obstacles",
+      "default": [],
+      "description": "List of obstacles in the environment. Each obstacle is an object with a 'type' field. Supported types: 'Polygon' (with 'vertices' field containing list of [x,y] coordinates), 'Circle' (with 'center' field [x,y] and 'radius' field). Example: [{\"type\": \"Polygon\", \"vertices\": [[0,0], [10,0], [10,10], [0,10]]}, {\"type\": \"Circle\", \"center\": [50, 50], \"radius\": 20}]"
+    },
+    "quick_collision_detection": {
+      "type": "checkbox",
+      "label": "Quick Collision Detection",
+      "default": true,
+      "description": "Use voxel-based spatial lookup for collision detection instead of SAT (Separating Axis Theorem). When enabled, collision detection first checks if the query point lies within a voxel that is marked as occupied by obstacles, providing faster collision checks. When disabled, uses full SAT-based collision detection for precise checks."
+    }
+  },
+  "goal_parameters": {
+    "position": {
+      "type": "array",
+      "label": "Goal Position [x, y, z]",
+      "default": [0, 0, 0],
+      "description": "Target position for the robot"
+    },
+    "orientation": {
+      "type": "array",
+      "label": "Goal Orientation [x, y, z]",
+      "default": [1, 0, 0],
+      "description": "Target orientation vector for the robot"
+    },
+    "tolerance_radius": {
+      "type": "number",
+      "label": "Goal Tolerance (radius)",
+      "default": 26,
+      "min": 0,
+      "description": "Radius of acceptable goal region"
+    },
+    "orientation_tolerance_rad": {
+      "type": "number",
+      "label": "Orientation Tolerance (rad)",
+      "default": 0.22,
+      "min": 0,
+      "max": 3.14159,
+      "step": 0.01,
+      "description": "Acceptable orientation deviation at goal in radians"
+    }
+  },
+  "roadmap_parameters": {
+    "use_roadmap": {
+      "type": "checkbox",
+      "label": "Use Roadmap",
+      "default": false,
+      "description": "Enable roadmap-based hierarchical planning. When true, generates roadmap waypoints and uses hierarchical motion planner."
+    },
+    "solve_for_roadmap": {
+      "type": "checkbox",
+      "label": "Solve for Roadmap Only",
+      "default": false,
+      "description": "When checked, solves for roadmap only (standalone roadmap planning without robot motion planning)"
+    },
+    "visualize_roadmap": {
+      "type": "checkbox",
+      "label": "Visualize Roadmap",
+      "default": false,
+      "description": "Include roadmap visualization in output (nodes, edges, and path)"
+    },
+    "step_size": {
+      "type": "number",
+      "label": "Step Size",
+      "default": 200.0,
+      "min": 10.0,
+      "max": 500.0,
+      "step": 10.0,
+      "description": "Distance step for generating action positions in roadmap planning (larger values = larger steps, faster but coarser search)"
+    },
+    "max_bends": {
+      "type": "number",
+      "label": "Max Bends",
+      "default": 2,
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "description": "Maximum number of bends allowed for action generation in roadmap planning"
+    },
+    "use_obstacle_vertices": {
+      "type": "checkbox",
+      "label": "Use Obstacle Vertices",
+      "default": true,
+      "description": "Include obstacle vertices as nodes in the roadmap for better navigation around corners"
+    },
+    "discretize_obstacle_orientations": {
+      "type": "checkbox",
+      "label": "Discretize Obstacle Orientations",
+      "default": true,
+      "description": "Use discretized orientations for obstacle nodes (4 cardinal directions). When false, obstacle nodes have zero orientation and only start/goal nodes enforce orientation constraints."
+    },
+    "allow_dynamic_nodes": {
+      "type": "checkbox",
+      "label": "Allow Dynamic Nodes",
+      "default": false,
+      "description": "Enable dynamic node generation during planning. When true, new roadmap nodes can be added during search. When false (default), uses static visibility graph with pre-computed edges."
+    },
+    "roadmap_tolerance_scale": {
+      "type": "number",
+      "label": "Roadmap Tolerance Scale",
+      "default": 2.0,
+      "min": 1.0,
+      "max": 10.0,
+      "step": 0.1,
+      "description": "Tolerance scaling factor for intermediate waypoint goal tests in hierarchical planning. Final waypoints use original tolerance, intermediate waypoints use tolerance * scale for more lenient checking."
+    }
+  },
+  "partial_abstraction_parameters": {
+    "number_of_links": {
+      "type": "number",
+      "label": "Number of Links",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "description": "Number of links to use in partial abstraction heuristic (0 = disabled, uses full robot model)"
+    },
+    "check_end_effector": {
+      "type": "checkbox",
+      "label": "Check End Effector",
+      "default": false,
+      "description": "Whether to check the end effector position in partial abstraction heuristic"
+    },
+    "randomly_select_link": {
+      "type": "checkbox",
+      "label": "Randomly Select Link",
+      "default": false,
+      "description": "Whether to randomly select which link to check in partial abstraction heuristic"
+    },
+    "reselect_links_every_call": {
+      "type": "checkbox",
+      "label": "Reselect Links Every Call",
+      "default": true,
+      "description": "When true and randomly_select_link is true, picks new random links on EVERY collision check (non-deterministic). When false, uses deterministic selection based on state hash (same links for same state). Set to false for reproducible results."
+    },
+    "astar_weight": {
+      "type": "number",
+      "label": "A* Weight for Partial Abstraction Solver",
+      "default": 1.0,
+      "min": 0.1,
+      "max": 10.0,
+      "step": 0.1,
+      "description": "Weight factor for weighted A* in the partial abstraction heuristic solver (1.0 = optimal, >1.0 = faster but suboptimal)"
+    },
+    "max_nodes": {
+      "type": "number",
+      "label": "Max Nodes for Partial Abstraction Solver",
+      "default": 100000,
+      "min": 1000,
+      "max": 10000000,
+      "step": 1000,
+      "description": "Maximum number of node expansions for the partial abstraction heuristic solver. Falls back to Euclidean heuristic if limit exceeded."
+    },
+    "collision_cache_enabled": {
+      "type": "checkbox",
+      "label": "Enable Collision Cache for Heuristic",
+      "default": true,
+      "description": "Enable collision detection caching for the partial abstraction heuristic solver. Shares cache with main planner when both are enabled."
+    }
+  },
+  "parallel_parameters": {
+    "use_parallel_runner": {
+      "type": "checkbox",
+      "label": "Use Parallel Runner",
+      "default": false,
+      "description": "Enable parallel execution of motion planners."
+    },
+    "execution_threads": {
+      "type": "number",
+      "label": "Number of Parallel Threads",
+      "default": 4,
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "description": "Number of parallel threads/planners to run."
+    }
+  }
+}

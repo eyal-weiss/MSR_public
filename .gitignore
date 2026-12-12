@@ -1,0 +1,19 @@
+# build output
+cpp_code/build/
+baseline_9d2c70d/cpp_code/build/
+
+# Python
+__pycache__/
+*.pyc
+
+# run output
+Scenarios/results/
+python_code/results/
+tests/test_results/
+*.pkl
+.gui_config.json
+
+# profiling
+*.prof
+perf.data*
+gmon.out

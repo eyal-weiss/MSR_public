@@ -1,0 +1,169 @@
+{
+    "run_parameters": {
+        "planner": "Astar",
+        "Astar_weight": 1,
+        "heuristic_Astar_weight": 1.0,
+        "Astar_heuristic": "ObstacleAware",
+        "mhastar_anchor_heuristic": "Euclidean",
+        "mhastar_inadmissible_heuristics": [
+            "PartialAbstraction"
+        ],
+        "mhastar_heuristic_weight": 1.0,
+        "max_nodes": 10000000,
+        "max_memory_mb": 50000,
+        "logging_level": "INFO",
+        "save_path": true,
+        "save_animation": true,
+        "use_cpp": true,
+        "compile_cpp": false,
+        "use_custom_waypoints": false,
+        "random_seed": 42,
+        "validate_result": false,
+        "collision_cache_flag": true,
+        "beam_search_open_list_size": 100,
+        "use_macro_actions": false,
+        "euclidean_global_heuristic_lookahead": 1,
+        "max_runtime_seconds": 300,
+        "relative_move_actuator_cost": 1.0,
+        "lazy_collision_detection": true,
+        "anytime_search": false,
+        "anytime_initial_weight": 10.0,
+        "use_automatic_subgoals": false,
+        "segment_timeout_seconds": 15,
+        "active_links_margin": 2.1,
+        "use_progressive_restriction": false
+    },
+    "waypoints": [],
+    "robot": {
+        "type": "MSR_Kinematic_Model",
+        "use_dynamic_model": false,
+        "number_of_links": 100,
+        "scale": 1,
+        "base_position": [
+            0,
+            0,
+            0
+        ],
+        "base_orientation": [
+            1,
+            0,
+            0
+        ],
+        "initial_state": null,
+        "initial_actuator_link": 0,
+        "initial_actuator_right": true,
+        "bent_link_angle_rad": 0.21,
+        "l_dyn": 30,
+        "l_stat": 70,
+        "r_max": 20,
+        "r_min": 16,
+        "actuator_bend_delta": -40,
+        "actuator_actuation_length": 125,
+        "simplified_actuator": true
+    },
+    "environment": {
+        "type": "TwoDimEnvironment",
+        "clearance": 1,
+        "borders": [
+            -100,
+            8000,
+            -2000,
+            2000
+        ],
+        "obstacles": [
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        5077.41935483871,
+                        288.3179723502317
+                    ],
+                    [
+                        5616.589861751152,
+                        329.7926267281118
+                    ],
+                    [
+                        5671.88940092166,
+                        -596.4746543778792
+                    ],
+                    [
+                        5132.7188940092165,
+                        -679.4239631336395
+                    ],
+                    [
+                        5091.244239631336,
+                        -665.5990783410125
+                    ],
+                    [
+                        5077.41935483871,
+                        288.3179723502317
+                    ]
+                ]
+            },
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        5008.294930875576,
+                        841.3133640553006
+                    ],
+                    [
+                        5616.589861751152,
+                        882.7880184331807
+                    ],
+                    [
+                        5644.239631336406,
+                        1643.1566820276512
+                    ],
+                    [
+                        4980.645161290324,
+                        1670.8064516129043
+                    ],
+                    [
+                        5008.294930875576,
+                        841.3133640553006
+                    ]
+                ]
+            }
+        ],
+        "quick_collision_detection": true
+    },
+    "goal": {
+        "position": [
+            5986.077592531534,
+            -560.0521215065784,
+            0.0
+        ],
+        "orientation": [
+            -0.31381055935888225,
+            -0.9494856148646305,
+            0.0
+        ],
+        "tolerance_radius": 150,
+        "orientation_tolerance_rad": 0.5
+    },
+    "roadmap": {
+        "use_roadmap": false,
+        "solve_for_roadmap": false,
+        "visualize_roadmap": false,
+        "step_size": 1.0,
+        "max_bends": 5,
+        "use_obstacle_vertices": true,
+        "discretize_obstacle_orientations": true,
+        "allow_dynamic_nodes": false,
+        "roadmap_tolerance_scale": 10
+    },
+    "partial_abstraction": {
+        "number_of_links": 2,
+        "check_end_effector": true,
+        "randomly_select_link": true,
+        "reselect_links_every_call": true,
+        "astar_weight": 1.0,
+        "max_nodes": 100000,
+        "collision_cache_enabled": true
+    },
+    "parallel_parameters": {
+        "use_parallel_runner": false,
+        "execution_threads": 16
+    }
+}

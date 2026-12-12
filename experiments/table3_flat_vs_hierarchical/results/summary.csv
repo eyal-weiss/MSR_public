@@ -1,0 +1,7 @@
+config,scenario,weight,median_cost,median_nodes,median_runtime_s,median_memory_mb,solved_ratio
+4_new_+lazy,scenario_50links_2barriers,1,inf,3877200,270.35,15712.1,0/1
+4_new_+lazy,scenario_50links_2barriers,3,inf,9034200,312.493,5577.2,0/1
+4_new_+lazy,scenario_50links_2barriers,10,inf,8870600,306.163,2180.7,0/1
+5_new_full,scenario_50links_2barriers,1,95.0,57731,3.235,95.5,3/3
+5_new_full,scenario_50links_2barriers,3,113.0,6345,0.266,9.0,3/3
+5_new_full,scenario_50links_2barriers,10,124.0,1313120,31.494,2.3,3/3

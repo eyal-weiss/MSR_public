@@ -1,0 +1,42 @@
+{
+  "binary": "/tmp/msr_main_new",
+  "binary_sha256": "7764314710ec327634791955ecaa7aa90227d663ef6b01ef911faefcf868a2f2",
+  "scenario_sha256": "e50549aeb786d3392eb15569a40c0ff36d45eb377bfbb4b55c1eaf20fa97fb15",
+  "count_all_episodes": true,
+  "timeout_s": 300,
+  "flat_max_memory_mb": 16000,
+  "hier_reps": 3,
+  "flat_reps": 1,
+  "workers": {
+    "flat": 1,
+    "hierarchical": 2
+  },
+  "machine": {
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "processor": "x86_64",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz"
+  },
+  "base_overrides": {
+    "max_runtime_seconds": 300,
+    "save_path": false,
+    "save_animation": false,
+    "anytime_search": false,
+    "use_progressive_restriction": false,
+    "collision_cache_flag": true,
+    "max_memory_mb": 25000,
+    "max_nodes": 10000000
+  },
+  "flat_overrides": {
+    "Astar_heuristic": "ObstacleAware",
+    "lazy_collision_detection": true,
+    "use_automatic_subgoals": false,
+    "segment_timeout_seconds": 0,
+    "max_memory_mb": 16000
+  },
+  "hier_overrides": {
+    "Astar_heuristic": "ObstacleAware",
+    "lazy_collision_detection": true,
+    "use_automatic_subgoals": true,
+    "segment_timeout_seconds": 15
+  }
+}

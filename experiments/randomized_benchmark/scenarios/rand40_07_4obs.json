@@ -1,0 +1,169 @@
+{
+    "run_parameters": {
+        "planner": "Astar",
+        "Astar_weight": 5,
+        "heuristic_Astar_weight": 1.0,
+        "Astar_heuristic": "ObstacleAware",
+        "max_nodes": 10000000,
+        "max_memory_mb": 25000,
+        "max_runtime_seconds": 300,
+        "logging_level": "INFO",
+        "save_path": true,
+        "use_cpp": true,
+        "random_seed": 2032,
+        "relative_move_actuator_cost": 1.0,
+        "lazy_collision_detection": true,
+        "anytime_search": false,
+        "use_automatic_subgoals": true,
+        "segment_timeout_seconds": 15,
+        "use_progressive_restriction": false,
+        "active_links_margin": 2.1,
+        "collision_cache_flag": true,
+        "validate_result": false
+    },
+    "robot": {
+        "type": "MSR_Kinematic_Model",
+        "number_of_links": 40,
+        "scale": 1,
+        "base_position": [
+            0,
+            0,
+            0
+        ],
+        "base_orientation": [
+            1,
+            0,
+            0
+        ],
+        "bent_link_angle_rad": 0.21,
+        "l_dyn": 15,
+        "l_stat": 35,
+        "r_max": 10,
+        "r_min": 8,
+        "actuator_actuation_length": 100,
+        "simplified_actuator": true
+    },
+    "goal": {
+        "position": [
+            1276.0,
+            133.1,
+            0
+        ],
+        "orientation": [
+            0.994604,
+            0.103747,
+            0
+        ],
+        "tolerance_radius": 26,
+        "orientation_tolerance_rad": 0.3,
+        "link_id": -1
+    },
+    "environment": {
+        "borders": [
+            -100,
+            2400,
+            -640,
+            640
+        ],
+        "clearance": 1,
+        "obstacles": [
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        915.9419244405001,
+                        96.38453383653115
+                    ],
+                    [
+                        951.9831780923123,
+                        96.38453383653115
+                    ],
+                    [
+                        951.9831780923123,
+                        149.54068621447007
+                    ],
+                    [
+                        915.9419244405001,
+                        149.54068621447007
+                    ]
+                ]
+            },
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        1192.5278864651075,
+                        119.45755281140947
+                    ],
+                    [
+                        1255.3447840412653,
+                        119.45755281140947
+                    ],
+                    [
+                        1255.3447840412653,
+                        167.30965690928457
+                    ],
+                    [
+                        1192.5278864651075,
+                        167.30965690928457
+                    ]
+                ]
+            },
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        683.6784043622829,
+                        -297.2271877852422
+                    ],
+                    [
+                        685.3234619476549,
+                        -287.1831707569317
+                    ],
+                    [
+                        668.1496660399084,
+                        -288.17665070387807
+                    ],
+                    [
+                        666.8460316543436,
+                        -287.1906814764119
+                    ],
+                    [
+                        658.2413276868502,
+                        -322.39957286910686
+                    ],
+                    [
+                        662.7154759648057,
+                        -320.2977905003304
+                    ],
+                    [
+                        662.5556143231679,
+                        -328.057677085225
+                    ]
+                ]
+            },
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        1569.8783329303683,
+                        -577.8160002703288
+                    ],
+                    [
+                        1629.4040118193698,
+                        -577.8160002703288
+                    ],
+                    [
+                        1629.4040118193698,
+                        -528.0817580357331
+                    ],
+                    [
+                        1569.8783329303683,
+                        -528.0817580357331
+                    ]
+                ]
+            }
+        ],
+        "quick_collision_detection": true
+    }
+}

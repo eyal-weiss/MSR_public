@@ -1,0 +1,58 @@
+{
+    "run_parameters": {
+        "planner": "Astar",
+        "Astar_weight": 3,
+        "Astar_heuristic": "ObstacleAware",
+        "max_nodes": 5000000,
+        "max_memory_mb": 16000,
+        "max_runtime_seconds": 300,
+        "logging_level": "INFO",
+        "save_path": true,
+        "use_cpp": true,
+        "random_seed": 42,
+        "lazy_collision_detection": true,
+        "use_automatic_subgoals": true
+    },
+    "robot": {
+        "type": "MSR_Kinematic_Model",
+        "number_of_links": 50,
+        "scale": 1.0,
+        "base_position": [0, 0, 0],
+        "base_orientation": [1, 0, 0],
+        "bent_link_angle_rad": 0.21,
+        "l_dyn": 15,
+        "l_stat": 35,
+        "r_max": 10,
+        "r_min": 8
+    },
+    "environment": {
+        "clearance": 1,
+        "borders": [-100, 2600, -500, 500],
+        "obstacles": [
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [1250, -400],
+                    [1250, 50],
+                    [1300, 50],
+                    [1300, -400]
+                ]
+            },
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [1750, -50],
+                    [1750, 400],
+                    [1800, 400],
+                    [1800, -50]
+                ]
+            }
+        ]
+    },
+    "goal": {
+        "position": [2200, 100, 0],
+        "orientation": [1, 0, 0],
+        "tolerance_radius": 50,
+        "orientation_tolerance_rad": 0.5
+    }
+}

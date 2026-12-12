@@ -1,0 +1,35 @@
+{
+  "description": "Discrete RRT planner benchmark on scenarios solved by A* baseline (old, weight=1)",
+  "parameters": {
+    "max_iterations": 200000,
+    "extend_steps": 15,
+    "goal_bias": 0.20,
+    "random_action_prob": 0.25,
+    "seed": 42,
+    "timeout_seconds": 300
+  },
+  "scenarios": [
+    {"scenario": "bench_20links_00obs", "solved": true, "actions": 8, "cost": 8, "expansions": 47, "tree_size": 48, "runtime_s": 1.29, "error": null},
+    {"scenario": "bench_20links_02obs", "solved": true, "actions": 8, "cost": 8, "expansions": 76, "tree_size": 77, "runtime_s": 2.0, "error": null},
+    {"scenario": "bench_20links_05obs", "solved": true, "actions": 12, "cost": 12, "expansions": 1017, "tree_size": 1018, "runtime_s": 23.75, "error": null},
+    {"scenario": "bench_20links_10obs", "solved": true, "actions": 8, "cost": 8, "expansions": 50, "tree_size": 51, "runtime_s": 1.17, "error": null},
+    {"scenario": "bench_35links_00obs", "solved": false, "actions": null, "cost": null, "expansions": 5950, "tree_size": 5951, "runtime_s": 300, "error": "TIMEOUT (300s)"},
+    {"scenario": "bench_35links_01obs", "solved": false, "actions": null, "cost": null, "expansions": 2918, "tree_size": 2919, "runtime_s": 300, "error": "TIMEOUT (300s)"},
+    {"scenario": "bench_35links_06obs", "solved": false, "actions": null, "cost": null, "expansions": null, "tree_size": null, "runtime_s": null, "error": "OOM killed at ~12.7 GB RSS"},
+    {"scenario": "bench_35links_08obs", "solved": true, "actions": 13, "cost": 13, "expansions": 50, "tree_size": 51, "runtime_s": 4.35, "error": null},
+    {"scenario": "bench_35links_12obs", "solved": true, "actions": 13, "cost": 13, "expansions": 50, "tree_size": 51, "runtime_s": 2.6, "error": null},
+    {"scenario": "bench_50links_06obs", "solved": false, "actions": null, "cost": null, "expansions": null, "tree_size": null, "runtime_s": null, "error": "Not run (35-link scenarios already fail)"}
+  ],
+  "baseline": {
+    "bench_20links_00obs": {"nodes": 59, "runtime": 0.005, "cost": 17},
+    "bench_20links_02obs": {"nodes": 45, "runtime": 0.019, "cost": 13},
+    "bench_20links_05obs": {"nodes": 31, "runtime": 0.011, "cost": 9},
+    "bench_20links_10obs": {"nodes": 59, "runtime": 0.019, "cost": 17},
+    "bench_35links_00obs": {"nodes": 446, "runtime": 0.043, "cost": 37},
+    "bench_35links_01obs": {"nodes": 5063, "runtime": 1.42, "cost": 55},
+    "bench_35links_06obs": {"nodes": 62691, "runtime": 32.2, "cost": 73},
+    "bench_35links_08obs": {"nodes": 254, "runtime": 0.17, "cost": 17},
+    "bench_35links_12obs": {"nodes": 95, "runtime": 0.12, "cost": 9},
+    "bench_50links_06obs": {"nodes": 141092, "runtime": 124.3, "cost": 75}
+  }
+}

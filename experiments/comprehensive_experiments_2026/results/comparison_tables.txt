@@ -1,0 +1,557 @@
+
+=================================================================================================================================================
+EXPERIMENT 1: OLD PLANNER vs NEW PLANNER (median across 3 runs)
+  Old = commit 9d2c70d (Euclidean heuristic, no collision optimizations)
+  New = current HEAD (ObstacleAware + lazy collision + subgoals + adaptive refinement)
+=================================================================================================================================================
+Scenario                                W |  Old Cost  New Cost |  Old Nodes  New Nodes |  Old Time  New Time  Speedup |   Old N/s   New N/s
+-------------------------------------------------------------------------------------------------------------------------------------------------
+C_test_wall_oa_w3                       1 |        TO      43.0 |         TO        977 |        TO     0.30s     inf x |     1096     3241
+C_test_wall_oa_w3                       3 |      47.0      43.0 |      47402         24 |    43.53s     0.25s   173.8x |     1089       96
+C_test_wall_oa_w3                      10 |        TO      45.0 |         TO         40 |        TO    15.55s     inf x |     1213        3
+
+bench_20links_00obs                     1 |       8.0       8.0 |         59         60 |     0.02s     0.02s     1.1x |     2929     3410
+bench_20links_00obs                     3 |       8.0       8.0 |         16         16 |     0.01s     0.01s     0.7x |     1451     1078
+bench_20links_00obs                    10 |       8.0       8.0 |         13         13 |     0.01s     0.01s     0.8x |     1117      918
+
+bench_20links_02obs                     1 |       8.0       8.0 |         45         51 |     0.05s     0.03s     1.5x |      899     1513
+bench_20links_02obs                     3 |       8.0       8.0 |         16         16 |     0.03s     0.03s     1.1x |      522      583
+bench_20links_02obs                    10 |       8.0       8.0 |         13         13 |     0.03s     0.03s     1.0x |      444      455
+
+bench_20links_05obs                     1 |       8.0       8.0 |         31         30 |     0.05s     0.04s     1.1x |      637      685
+bench_20links_05obs                     3 |       8.0       8.0 |         11         11 |     0.04s     0.04s     1.0x |      310      303
+bench_20links_05obs                    10 |       8.0       8.0 |         11         11 |     0.04s     0.04s     0.9x |      312      283
+
+bench_20links_10obs                     1 |       8.0       8.0 |         59         60 |     0.07s     0.06s     1.3x |      795     1045
+bench_20links_10obs                     3 |       8.0       8.0 |         16         16 |     0.04s     0.05s     0.9x |      370      329
+bench_20links_10obs                    10 |       8.0       8.0 |         13         13 |     0.04s     0.05s     0.8x |      339      281
+
+bench_35links_00obs                     1 |      14.0      14.0 |        446        395 |     0.11s     0.04s     2.4x |     4241     8843
+bench_35links_00obs                     3 |      13.0      13.0 |        347        456 |     0.09s     0.05s     1.6x |     3932     8471
+bench_35links_00obs                    10 |      26.0      25.0 |        142        103 |     0.04s     0.02s     1.7x |     3431     4209
+
+bench_35links_01obs                     1 |      18.0      19.0 |       5063        964 |     5.69s     0.26s    21.9x |      890     3714
+bench_35links_01obs                     3 |      22.0      19.0 |       5864         28 |     6.45s     0.04s   156.5x |      910      680
+bench_35links_01obs                    10 |      23.0      19.0 |        175         26 |     0.21s     0.04s     5.3x |      847      672
+
+bench_35links_03obs                     1 |        TO        TO |         TO         TO |        TO        TO   both TO |      919      194
+bench_35links_03obs                     3 |        TO        TO |         TO         TO |        TO        TO   both TO |      949      219
+bench_35links_03obs                    10 |        TO      31.0 |         TO       3702 |        TO    16.45s     inf x |      998      225
+
+bench_35links_06obs                     1 |      21.0      21.0 |      62691      62691 |    57.31s    16.44s     3.5x |     1094     3814
+bench_35links_06obs                     3 |      21.0      21.0 |       4967       4967 |     4.55s     1.29s     3.5x |     1091     3859
+bench_35links_06obs                    10 |      21.0      21.0 |        306        306 |     0.31s     0.11s     2.7x |      981     2689
+
+bench_35links_08obs                     1 |      14.0      13.0 |        254         95 |     0.28s     0.08s     3.7x |      893     1228
+bench_35links_08obs                     3 |      13.0      13.0 |        205         19 |     0.27s     0.06s     4.7x |      750      326
+bench_35links_08obs                    10 |      26.0      13.0 |         90         19 |     0.14s     0.06s     2.4x |      632      323
+
+bench_35links_12obs                     1 |      13.0      13.0 |         95         95 |     0.13s     0.08s     1.5x |      746     1122
+bench_35links_12obs                     3 |      13.0      13.0 |         19         19 |     0.06s     0.07s     0.9x |      311      281
+bench_35links_12obs                    10 |      13.0      13.0 |         19         19 |     0.06s     0.06s     0.9x |      314      294
+
+bench_50links_00obs                     1 |        TO      28.0 |         TO    1088219 |        TO   103.79s     inf x |     3641    10485
+bench_50links_00obs                     3 |      28.0      27.0 |     450231     145934 |   131.94s    15.84s     8.3x |     3412     9216
+bench_50links_00obs                    10 |      40.0      40.0 |       2853       3190 |     0.89s     0.38s     2.3x |     3214     8425
+
+bench_50links_02obs                     1 |        TO      28.0 |         TO     324587 |        TO    85.02s     inf x |      777     3818
+bench_50links_02obs                     3 |        TO      27.0 |         TO      73492 |        TO    16.12s     inf x |      651     4558
+bench_50links_02obs                    10 |      40.0      40.0 |       2853       3190 |     5.30s     0.61s     8.6x |      539     5190
+
+bench_50links_06obs                     1 |      28.0      25.0 |     141092     138141 |   202.03s    42.48s     4.8x |      698     3252
+bench_50links_06obs                     3 |      27.0      25.0 |       6627        786 |    10.14s     0.28s    35.9x |      654     2786
+bench_50links_06obs                    10 |      50.0      25.0 |       1058         88 |     1.85s     0.07s    25.6x |      573     1219
+
+bench_50links_10obs                     1 |        TO        TO |         TO         TO |        TO        TO   both TO |      867       14
+bench_50links_10obs                     3 |        TO        TO |         TO         TO |        TO        TO   both TO |      871        8
+bench_50links_10obs                    10 |      63.0        TO |      91937         TO |   103.78s        TO    0.0x ! |      886       10
+
+bench_50links_15obs                     1 |        TO        TO |         TO         TO |        TO        TO   both TO |      818       26
+bench_50links_15obs                     3 |        TO        TO |         TO         TO |        TO        TO   both TO |      791       31
+bench_50links_15obs                    10 |        TO        TO |         TO         TO |        TO        TO   both TO |      777       35
+
+bench_75links_00obs                     1 |        TO        TO |         TO         TO |        TO        TO   both TO |     2907     9129
+bench_75links_00obs                     3 |        TO        TO |         TO         TO |        TO        TO   both TO |     2625     8139
+bench_75links_00obs                    10 |      73.0      70.0 |     472523     281837 |   187.44s    39.14s     4.8x |     2521     7200
+
+bench_75links_03obs                     1 |        TO        TO |         TO         TO |        TO        TO   both TO |      469     3230
+bench_75links_03obs                     3 |        TO        TO |         TO         TO |        TO        TO   both TO |      386     3157
+bench_75links_03obs                    10 |      64.0      64.0 |      57348      22936 |   145.70s     5.21s    28.0x |      394     4405
+
+bench_75links_08obs                     1 |        TO        TO |         TO         TO |        TO        TO   both TO |      352     2431
+bench_75links_08obs                     3 |        TO        TO |         TO         TO |        TO        TO   both TO |      380     2481
+bench_75links_08obs                    10 |        TO      63.0 |         TO     153863 |        TO    41.32s     inf x |      324     3724
+
+bench_75links_12obs                     1 |        TO        TO |         TO         TO |        TO        TO   both TO |      532     2710
+bench_75links_12obs                     3 |        TO        TO |         TO         TO |        TO        TO   both TO |      366     2414
+bench_75links_12obs                    10 |      64.0      63.0 |      18390      11995 |    56.16s     3.36s    16.7x |      327     3574
+
+test1                                   1 |      29.0      29.0 |       1779       1785 |     1.51s     0.29s     5.2x |     1177     6144
+test1                                   3 |      29.0      29.0 |         43         43 |     0.07s     0.04s     1.9x |      638     1196
+test1                                  10 |      29.0      29.0 |         43         43 |     0.07s     0.04s     1.9x |      646     1215
+
+test10                                  1 |      22.0      21.0 |      36237      34227 |    26.08s     4.65s     5.6x |     1389     7360
+test10                                  3 |      38.0      21.0 |     354811    2426204 |   221.28s   295.73s     0.7x |     1603     8204
+test10                                 10 |      22.0      21.0 |        291        246 |     0.26s     0.07s     3.9x |     1100     3627
+
+test11                                  1 |       8.0       8.0 |        171        173 |     0.03s     0.02s     1.1x |     6828     7262
+test11                                  3 |      11.0      11.0 |        217        201 |     0.03s     0.02s     1.2x |     7775     8369
+test11                                 10 |      15.0      17.0 |        406        598 |     0.04s     0.04s     1.0x |    10021    15147
+
+test12                                  1 |      42.0      40.0 |      22324      86769 |    20.20s    17.97s     1.1x |     1105     4827
+test12                                  3 |        TO      44.0 |         TO       1653 |        TO     0.37s     inf x |     1290     4450
+test12                                 10 |        TO      44.0 |         TO       3103 |        TO     0.54s     inf x |     1503     5787
+
+test14                                  1 |      13.0      12.9 |      21220      16636 |    37.69s    30.36s     1.2x |      563      548
+test14                                  3 |      18.9        TO |      49396         TO |    77.06s        TO    0.0x ! |      641     2634
+test14                                 10 |        TO        TO |         TO         TO |        TO        TO   both TO |      626     2340
+
+test15_Kinematic_Model                  1 |        TO        TO |         TO         TO |        TO        TO   both TO |      675      287
+test15_Kinematic_Model                  3 |        TO        TO |         TO         TO |        TO        TO   both TO |      669      295
+test15_Kinematic_Model                 10 |        TO        TO |         TO         TO |        TO        TO   both TO |      651      262
+
+test17                                  1 |        TO        TO |         TO         TO |        TO        TO   both TO |      299       45
+test17                                  3 |        TO        TO |         TO         TO |        TO        TO   both TO |      328       73
+test17                                 10 |        TO        TO |         TO         TO |        TO        TO   both TO |      381      186
+
+test18                                  1 |        TO        TO |         TO         TO |        TO        TO   both TO |      292       56
+test18                                  3 |        TO      70.0 |         TO      35444 |        TO    16.81s     inf x |      445     2108
+test18                                 10 |      81.0      73.0 |       2914       2130 |     8.58s     1.88s     4.6x |      340     1134
+
+test19                                  1 |        TO        TO |         TO         TO |        TO        TO   both TO |      430     2135
+test19                                  3 |        TO        TO |         TO         TO |        TO        TO   both TO |      407     2103
+test19                                 10 |        TO        TO |         TO         TO |        TO        TO   both TO |      324     2062
+
+test2                                   1 |      23.0      23.0 |         34         34 |     0.02s     0.02s     1.0x |     2137     2031
+test2                                   3 |      23.0      23.0 |         34         34 |     0.02s     0.02s     0.9x |     2059     1948
+test2                                  10 |      23.0      23.0 |         34         34 |     0.02s     0.02s     0.9x |     2020     1909
+
+test20                                  1 |        TO        TO |         TO         TO |        TO        TO   both TO |      435     2159
+test20                                  3 |        TO        TO |         TO         TO |        TO        TO   both TO |      452     3020
+test20                                 10 |        TO        TO |         TO         TO |        TO        TO   both TO |      404     4112
+
+test21                                  1 |        TO        TO |         TO         TO |        TO        TO   both TO |      442     2134
+test21                                  3 |        TO        TO |         TO         TO |        TO        TO   both TO |      445     2942
+test21                                 10 |        TO        TO |         TO         TO |        TO        TO   both TO |      408     4191
+
+test22                                  1 |        TO        TO |         TO         TO |        TO        TO   both TO |      552     2754
+test22                                  3 |        TO        TO |         TO         TO |        TO        TO   both TO |      331     3301
+test22                                 10 |        TO        TO |         TO         TO |        TO        TO   both TO |      437     4569
+
+test24                                  1 |        TO        TO |         TO         TO |        TO        TO   both TO |      373     2407
+test24                                  3 |        TO        TO |         TO         TO |        TO        TO   both TO |      401     2597
+test24                                 10 |        TO        TO |         TO         TO |        TO        TO   both TO |      370     2835
+
+test26                                  1 |        TO        TO |         TO         TO |        TO        TO   both TO |      441     2018
+test26                                  3 |        TO        TO |         TO         TO |        TO        TO   both TO |      454     2551
+test26                                 10 |        TO        TO |         TO         TO |        TO        TO   both TO |      454     2622
+
+test28                                  1 |        TO        TO |         TO         TO |        TO        TO   both TO |     1115       22
+test28                                  3 |        TO        TO |         TO         TO |        TO        TO   both TO |     1310       97
+test28                                 10 |        TO        TO |         TO         TO |        TO        TO   both TO |     1307      192
+
+test29                                  1 |      32.0      31.0 |       4242        447 |     2.99s     0.42s     7.1x |     1417     1057
+test29                                  3 |      37.0      31.0 |        284        148 |     0.35s     0.37s     0.9x |      805      395
+test29                                 10 |      37.0      31.0 |         91         64 |     0.23s     0.36s     0.6x |      403      180
+
+test3                                   1 |      28.0      27.0 |       6109     234284 |     3.23s    30.35s     0.1x |     1889     7719
+test3                                   3 |      56.0      44.0 |       9383      50085 |     4.79s     6.21s     0.8x |     1958     8062
+test3                                  10 |      41.0      83.0 |       2304      13140 |     1.15s     1.36s     0.8x |     1999     9661
+
+test5                                   1 |      32.0      31.0 |       4292        467 |     2.93s     0.32s     9.2x |     1464     1459
+test5                                   3 |      37.0      31.0 |        290        154 |     0.30s     0.27s     1.1x |      966      571
+test5                                  10 |      37.0      31.0 |         92         65 |     0.18s     0.26s     0.7x |      511      253
+
+test6                                   1 |        TO        TO |         TO         TO |        TO        TO   both TO |     1099     5309
+test6                                   3 |        TO        TO |         TO         TO |        TO        TO   both TO |     1046     6765
+test6                                  10 |        TO        TO |         TO         TO |        TO        TO   both TO |     1201     7623
+
+test8                                   1 |        TO        TO |         TO         TO |        TO        TO   both TO |     1071      272
+test8                                   3 |        TO        TO |         TO         TO |        TO        TO   both TO |     1057      371
+test8                                  10 |        TO     190.0 |         TO      56792 |        TO   177.45s     inf x |     1168      320
+
+test9                                   1 |      23.0      23.0 |         34         34 |     0.02s     0.01s     1.3x |     2010     2609
+test9                                   3 |      23.0      23.0 |         34         34 |     0.02s     0.02s     1.1x |     1825     1936
+test9                                  10 |      23.0      23.0 |         34         34 |     0.02s     0.02s     1.0x |     2011     2057
+
+test_multi_obstacle_subgoals            1 |        TO        TO |         TO         TO |        TO        TO   both TO |     1256      250
+test_multi_obstacle_subgoals            3 |        TO        TO |         TO         TO |        TO        TO   both TO |     1840       16
+test_multi_obstacle_subgoals           10 |        TO        TO |         TO         TO |        TO        TO   both TO |     2224      332
+
+test_wall                               1 |        TO      43.0 |         TO        977 |        TO     0.31s     inf x |     1123     3145
+test_wall                               3 |      47.0      43.0 |      47402         24 |    41.94s     0.26s   163.8x |     1130       94
+test_wall                              10 |        TO      45.0 |         TO         40 |        TO    15.58s     inf x |     1229        3
+
+=================================================================================================================================================
+
+============================================================================================================================================
+EXPERIMENT 2: ABLATION STUDY — Progressive Feature Addition (median across 3 runs)
+  All use the NEW binary (collision opts always-on). Features added left to right.
+  Euclidean:   Euclidean heuristic, no lazy collision, no subgoals
+  +OA Heur:    + ObstacleAware heuristic
+  +Lazy CD:    + Lazy collision detection
+  +Subgoals:   + Hierarchical decomposition + adaptive refinement
+============================================================================================================================================
+                                         |                   Nodes Expanded                  |                    Runtime (s)                    
+Scenario                                W |   Euclidean     +OA Heur     +Lazy CD    +Subgoals |   Euclidean     +OA Heur     +Lazy CD    +Subgoals 
+--------------------------------------------------------------------------------------------------------------------------------------------
+C_test_wall_oa_w3                       1 |     timeout      timeout      timeout          977 |     timeout      timeout      timeout        0.30s 
+C_test_wall_oa_w3                       3 |       58772           92           92           24 |      23.01s        0.06s        0.05s        0.25s 
+C_test_wall_oa_w3                      10 |     timeout           69           69           40 |     timeout        0.06s        0.05s       15.55s 
+
+bench_20links_00obs                     1 |          60           60           60           60 |       0.01s        0.01s        0.01s        0.02s 
+bench_20links_00obs                     3 |          16           16           16           16 |       0.01s        0.01s        0.01s        0.01s 
+bench_20links_00obs                    10 |          13           13           13           13 |       0.01s        0.01s        0.01s        0.01s 
+
+bench_20links_02obs                     1 |          51           51           51           51 |       0.03s        0.03s        0.03s        0.03s 
+bench_20links_02obs                     3 |          16           16           16           16 |       0.02s        0.03s        0.03s        0.03s 
+bench_20links_02obs                    10 |          13           13           13           13 |       0.02s        0.03s        0.02s        0.03s 
+
+bench_20links_05obs                     1 |          31           30           30           30 |       0.04s        0.04s        0.04s        0.04s 
+bench_20links_05obs                     3 |          11           11           11           11 |       0.03s        0.03s        0.03s        0.04s 
+bench_20links_05obs                    10 |          11           11           11           11 |       0.03s        0.03s        0.03s        0.04s 
+
+bench_20links_10obs                     1 |          60           60           60           60 |       0.05s        0.06s        0.05s        0.06s 
+bench_20links_10obs                     3 |          16           16           16           16 |       0.04s        0.04s        0.04s        0.05s 
+bench_20links_10obs                    10 |          13           13           13           13 |       0.04s        0.04s        0.04s        0.05s 
+
+bench_35links_00obs                     1 |         395          395          395          395 |       0.04s        0.04s        0.04s        0.04s 
+bench_35links_00obs                     3 |         456          456          456          456 |       0.05s        0.05s        0.05s        0.05s 
+bench_35links_00obs                    10 |         103          103          103          103 |       0.02s        0.02s        0.02s        0.02s 
+
+bench_35links_01obs                     1 |        4787         9836         9836          964 |       2.49s        5.01s        2.01s        0.26s 
+bench_35links_01obs                     3 |        5801          197          197           28 |       2.89s        0.12s        0.06s        0.04s 
+bench_35links_01obs                    10 |         164           39           39           26 |       0.10s        0.04s        0.03s        0.04s 
+
+bench_35links_03obs                     1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+bench_35links_03obs                     3 |     timeout      timeout      1416328      timeout |     timeout      timeout      243.59s      timeout 
+bench_35links_03obs                    10 |     timeout         1358         1358         3702 |     timeout        0.81s        0.32s       16.45s 
+
+bench_35links_06obs                     1 |       62691        62691        62691        62691 |      20.87s       21.07s       16.73s       16.44s 
+bench_35links_06obs                     3 |        4967         4967         4967         4967 |       1.70s        1.67s        1.32s        1.29s 
+bench_35links_06obs                    10 |         306          306          306          306 |       0.15s        0.15s        0.11s        0.11s 
+
+bench_35links_08obs                     1 |          95           95           95           95 |       0.09s        0.09s        0.07s        0.08s 
+bench_35links_08obs                     3 |          19           19           19           19 |       0.05s        0.06s        0.06s        0.06s 
+bench_35links_08obs                    10 |          19           19           19           19 |       0.05s        0.06s        0.05s        0.06s 
+
+bench_35links_12obs                     1 |          95           95           95           95 |       0.08s        0.10s        0.08s        0.08s 
+bench_35links_12obs                     3 |          19           19           19           19 |       0.06s        0.06s        0.06s        0.07s 
+bench_35links_12obs                    10 |          19           19           19           19 |       0.05s        0.06s        0.06s        0.06s 
+
+bench_50links_00obs                     1 |     1088219      1088219      1088219      1088219 |     105.67s      103.42s      105.95s      103.79s 
+bench_50links_00obs                     3 |      145934       145934       145934       145934 |      16.15s       15.15s       15.30s       15.84s 
+bench_50links_00obs                    10 |        3190         3190         3190         3190 |       0.38s        0.37s        0.39s        0.38s 
+
+bench_50links_02obs                     1 |      336115       324587       324587       324587 |     178.44s      168.69s       85.01s       85.02s 
+bench_50links_02obs                     3 |       73492        73492        73492        73492 |      54.30s       53.86s       15.90s       16.12s 
+bench_50links_02obs                    10 |        3190         3190         3190         3190 |       3.06s        2.96s        0.63s        0.61s 
+
+bench_50links_06obs                     1 |      138141       138141       138141       138141 |      90.71s       91.35s       43.21s       42.48s 
+bench_50links_06obs                     3 |         786          786          786          786 |       0.52s        0.53s        0.30s        0.28s 
+bench_50links_06obs                    10 |          88           88           88           88 |       0.10s        0.10s        0.08s        0.07s 
+
+bench_50links_10obs                     1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+bench_50links_10obs                     3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+bench_50links_10obs                    10 |       93982        93970        93970      timeout |      40.64s       40.79s       48.47s      timeout 
+
+bench_50links_15obs                     1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+bench_50links_15obs                     3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+bench_50links_15obs                    10 |      315502        39409        39409      timeout |     161.88s       49.27s       47.30s      timeout 
+
+bench_75links_00obs                     1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+bench_75links_00obs                     3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+bench_75links_00obs                    10 |      281837       281837       281837       281837 |      39.73s       39.77s       38.30s       39.14s 
+
+bench_75links_03obs                     1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+bench_75links_03obs                     3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+bench_75links_03obs                    10 |       22936        22936        22936        22936 |      30.73s       30.30s        5.29s        5.21s 
+
+bench_75links_08obs                     1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+bench_75links_08obs                     3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+bench_75links_08obs                    10 |      153863       153863       153863       153863 |     257.25s      256.18s       41.83s       41.32s 
+
+bench_75links_12obs                     1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+bench_75links_12obs                     3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+bench_75links_12obs                    10 |       11995        11995        11995        11995 |      21.70s       21.62s        3.38s        3.36s 
+
+test1                                   1 |        1785         1785         1785         1785 |       0.62s        0.61s        0.33s        0.29s 
+test1                                   3 |          43           43           43           43 |       0.05s        0.05s        0.04s        0.04s 
+test1                                  10 |          43           43           43           43 |       0.05s        0.04s        0.04s        0.04s 
+
+test10                                  1 |       34227        34227        34227        34227 |       9.76s        9.71s        4.97s        4.65s 
+test10                                  3 |     timeout      timeout      2426204      2426204 |     timeout      timeout      285.39s      295.73s 
+test10                                 10 |         246          246          246          246 |       0.13s        0.13s        0.07s        0.07s 
+
+test11                                  1 |         173          173          173          173 |       0.02s        0.02s        0.02s        0.02s 
+test11                                  3 |         201          201          201          201 |       0.02s        0.02s        0.03s        0.02s 
+test11                                 10 |         598          598          598          598 |       0.04s        0.04s        0.04s        0.04s 
+
+test12                                  1 |       86769        86769        86769        86769 |      26.81s       28.85s       18.19s       17.97s 
+test12                                  3 |        1653         1653         1653         1653 |       0.59s        0.62s        0.38s        0.37s 
+test12                                 10 |        3103         3103         3103         3103 |       0.88s        0.95s        0.56s        0.54s 
+
+test14                                  1 |       16636        16636        16636        16636 |      12.40s       18.46s       27.43s       30.36s 
+test14                                  3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test14                                 10 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+
+test15_Kinematic_Model                  1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test15_Kinematic_Model                  3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test15_Kinematic_Model                 10 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+
+test17                                  1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test17                                  3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test17                                 10 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+
+test18                                  1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test18                                  3 |      308819        35444        35444        35444 |     231.20s       23.81s       16.31s       16.81s 
+test18                                 10 |        2799         2130         2130         2130 |       4.14s        2.20s        1.44s        1.88s 
+
+test19                                  1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test19                                  3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test19                                 10 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+
+test2                                   1 |          34           34           34           34 |       0.01s        0.01s        0.02s        0.02s 
+test2                                   3 |          34           34           34           34 |       0.01s        0.01s        0.02s        0.02s 
+test2                                  10 |          34           34           34           34 |       0.02s        0.01s        0.02s        0.02s 
+
+test20                                  1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test20                                  3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test20                                 10 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+
+test21                                  1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test21                                  3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test21                                 10 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+
+test22                                  1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test22                                  3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test22                                 10 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+
+test24                                  1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test24                                  3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test24                                 10 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+
+test26                                  1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test26                                  3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test26                                 10 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+
+test28                                  1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test28                                  3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test28                                 10 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+
+test29                                  1 |        7920         7052         7052          447 |       2.48s        2.35s        1.52s        0.42s 
+test29                                  3 |         264          242          242          148 |       0.25s        0.25s        0.22s        0.37s 
+test29                                 10 |          76           76           76           64 |       0.20s        0.20s        0.19s        0.36s 
+
+test3                                   1 |      234284       234284       234284       234284 |      42.77s       42.31s       29.81s       30.35s 
+test3                                   3 |       50085        50085        50085        50085 |      10.18s       10.48s        5.93s        6.21s 
+test3                                  10 |       13140        13140        13140        13140 |       2.24s        2.19s        1.29s        1.36s 
+
+test5                                   1 |        7970         7102         7102          467 |       2.42s        2.20s        1.43s        0.32s 
+test5                                   3 |         270          248          248          154 |       0.22s        0.19s        0.17s        0.27s 
+test5                                  10 |          77           77           77           65 |       0.15s        0.14s        0.14s        0.26s 
+
+test6                                   1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test6                                   3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test6                                  10 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+
+test8                                   1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test8                                   3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test8                                  10 |     timeout      timeout      3424559        56792 |     timeout      timeout      288.86s      177.45s 
+
+test9                                   1 |          34           34           34           34 |       0.02s        0.01s        0.02s        0.01s 
+test9                                   3 |          34           34           34           34 |       0.02s        0.01s        0.02s        0.02s 
+test9                                  10 |          34           34           34           34 |       0.02s        0.01s        0.02s        0.02s 
+
+test_multi_obstacle_subgoals            1 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test_multi_obstacle_subgoals            3 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+test_multi_obstacle_subgoals           10 |     timeout      timeout      timeout      timeout |     timeout      timeout      timeout      timeout 
+
+test_wall                               1 |     timeout      timeout      timeout          977 |     timeout      timeout      timeout        0.31s 
+test_wall                               3 |       58772           92           92           24 |      22.82s        0.06s        0.04s        0.26s 
+test_wall                              10 |     timeout           69           69           40 |     timeout        0.05s        0.04s       15.58s 
+
+============================================================================================================================================
+
+====================================================================================================
+SOLVABILITY OVERVIEW (solved/3 reps per weight)
+====================================================================================================
+Scenario                                W |   Old  Eucl   +OA +Lazy  Full
+----------------------------------------------------------------------------------------------------
+C_test_wall_oa_w3                       1 |  0/3  0/3  0/3  0/3  3/3
+C_test_wall_oa_w3                       3 |  3/3  3/3  3/3  3/3  3/3
+C_test_wall_oa_w3                      10 |  0/3  0/3  3/3  3/3  3/3
+
+bench_20links_00obs                     1 |  3/3  3/3  3/3  3/3  3/3
+bench_20links_00obs                     3 |  3/3  3/3  3/3  3/3  3/3
+bench_20links_00obs                    10 |  3/3  3/3  3/3  3/3  3/3
+
+bench_20links_02obs                     1 |  3/3  3/3  3/3  3/3  3/3
+bench_20links_02obs                     3 |  3/3  3/3  3/3  3/3  3/3
+bench_20links_02obs                    10 |  3/3  3/3  3/3  3/3  3/3
+
+bench_20links_05obs                     1 |  3/3  3/3  3/3  3/3  3/3
+bench_20links_05obs                     3 |  3/3  3/3  3/3  3/3  3/3
+bench_20links_05obs                    10 |  3/3  3/3  3/3  3/3  3/3
+
+bench_20links_10obs                     1 |  3/3  3/3  3/3  3/3  3/3
+bench_20links_10obs                     3 |  3/3  3/3  3/3  3/3  3/3
+bench_20links_10obs                    10 |  3/3  3/3  3/3  3/3  3/3
+
+bench_35links_00obs                     1 |  3/3  3/3  3/3  3/3  3/3
+bench_35links_00obs                     3 |  3/3  3/3  3/3  3/3  3/3
+bench_35links_00obs                    10 |  3/3  3/3  3/3  3/3  3/3
+
+bench_35links_01obs                     1 |  3/3  3/3  3/3  3/3  3/3
+bench_35links_01obs                     3 |  3/3  3/3  3/3  3/3  3/3
+bench_35links_01obs                    10 |  3/3  3/3  3/3  3/3  3/3
+
+bench_35links_03obs                     1 |  0/3  0/3  0/3  0/3  0/3
+bench_35links_03obs                     3 |  0/3  0/3  0/3  3/3  0/3
+bench_35links_03obs                    10 |  0/3  0/3  3/3  3/3  3/3
+
+bench_35links_06obs                     1 |  3/3  3/3  3/3  3/3  3/3
+bench_35links_06obs                     3 |  3/3  3/3  3/3  3/3  3/3
+bench_35links_06obs                    10 |  3/3  3/3  3/3  3/3  3/3
+
+bench_35links_08obs                     1 |  3/3  3/3  3/3  3/3  3/3
+bench_35links_08obs                     3 |  3/3  3/3  3/3  3/3  3/3
+bench_35links_08obs                    10 |  3/3  3/3  3/3  3/3  3/3
+
+bench_35links_12obs                     1 |  3/3  3/3  3/3  3/3  3/3
+bench_35links_12obs                     3 |  3/3  3/3  3/3  3/3  3/3
+bench_35links_12obs                    10 |  3/3  3/3  3/3  3/3  3/3
+
+bench_50links_00obs                     1 |  0/3  3/3  3/3  3/3  3/3
+bench_50links_00obs                     3 |  3/3  3/3  3/3  3/3  3/3
+bench_50links_00obs                    10 |  3/3  3/3  3/3  3/3  3/3
+
+bench_50links_02obs                     1 |  0/3  3/3  3/3  3/3  3/3
+bench_50links_02obs                     3 |  0/3  3/3  3/3  3/3  3/3
+bench_50links_02obs                    10 |  3/3  3/3  3/3  3/3  3/3
+
+bench_50links_06obs                     1 |  3/3  3/3  3/3  3/3  3/3
+bench_50links_06obs                     3 |  3/3  3/3  3/3  3/3  3/3
+bench_50links_06obs                    10 |  3/3  3/3  3/3  3/3  3/3
+
+bench_50links_10obs                     1 |  0/3  0/3  0/3  0/3  0/3
+bench_50links_10obs                     3 |  0/3  0/3  0/3  0/3  0/3
+bench_50links_10obs                    10 |  3/3  3/3  3/3  3/3  0/3
+
+bench_50links_15obs                     1 |  0/3  0/3  0/3  0/3  0/3
+bench_50links_15obs                     3 |  0/3  0/3  0/3  0/3  0/3
+bench_50links_15obs                    10 |  0/3  3/3  3/3  3/3  0/3
+
+bench_75links_00obs                     1 |  0/3  0/3  0/3  0/3  0/3
+bench_75links_00obs                     3 |  0/3  0/3  0/3  0/3  0/3
+bench_75links_00obs                    10 |  3/3  3/3  3/3  3/3  3/3
+
+bench_75links_03obs                     1 |  0/3  0/3  0/3  0/3  0/3
+bench_75links_03obs                     3 |  0/3  0/3  0/3  0/3  0/3
+bench_75links_03obs                    10 |  3/3  3/3  3/3  3/3  3/3
+
+bench_75links_08obs                     1 |  0/3  0/3  0/3  0/3  0/3
+bench_75links_08obs                     3 |  0/3  0/3  0/3  0/3  0/3
+bench_75links_08obs                    10 |  0/3  3/3  3/3  3/3  3/3
+
+bench_75links_12obs                     1 |  0/3  0/3  0/3  0/3  0/3
+bench_75links_12obs                     3 |  0/3  0/3  0/3  0/3  0/3
+bench_75links_12obs                    10 |  3/3  3/3  3/3  3/3  3/3
+
+test1                                   1 |  3/3  3/3  3/3  3/3  3/3
+test1                                   3 |  3/3  3/3  3/3  3/3  3/3
+test1                                  10 |  3/3  3/3  3/3  3/3  3/3
+
+test10                                  1 |  3/3  3/3  3/3  3/3  3/3
+test10                                  3 |  3/3  0/3  0/3  3/3  3/3
+test10                                 10 |  3/3  3/3  3/3  3/3  3/3
+
+test11                                  1 |  3/3  3/3  3/3  3/3  3/3
+test11                                  3 |  3/3  3/3  3/3  3/3  3/3
+test11                                 10 |  3/3  3/3  3/3  3/3  3/3
+
+test12                                  1 |  3/3  3/3  3/3  3/3  3/3
+test12                                  3 |  0/3  3/3  3/3  3/3  3/3
+test12                                 10 |  0/3  3/3  3/3  3/3  3/3
+
+test14                                  1 |  3/3  3/3  3/3  3/3  3/3
+test14                                  3 |  3/3  0/3  0/3  0/3  0/3
+test14                                 10 |  0/3  0/3  0/3  0/3  0/3
+
+test15_Kinematic_Model                  1 |  0/3  0/3  0/3  0/3  0/3
+test15_Kinematic_Model                  3 |  0/3  0/3  0/3  0/3  0/3
+test15_Kinematic_Model                 10 |  0/3  0/3  0/3  0/3  0/3
+
+test17                                  1 |  0/3  0/3  0/3  0/3  0/3
+test17                                  3 |  0/3  0/3  0/3  0/3  0/3
+test17                                 10 |  0/3  0/3  0/3  0/3  0/3
+
+test18                                  1 |  0/3  0/3  0/3  0/3  0/3
+test18                                  3 |  0/3  3/3  3/3  3/3  3/3
+test18                                 10 |  3/3  3/3  3/3  3/3  3/3
+
+test19                                  1 |  0/3  0/3  0/3  0/3  0/3
+test19                                  3 |  0/3  0/3  0/3  0/3  0/3
+test19                                 10 |  0/3  0/3  0/3  0/3  0/3
+
+test2                                   1 |  3/3  3/3  3/3  3/3  3/3
+test2                                   3 |  3/3  3/3  3/3  3/3  3/3
+test2                                  10 |  3/3  3/3  3/3  3/3  3/3
+
+test20                                  1 |  0/3  0/3  0/3  0/3  0/3
+test20                                  3 |  0/3  0/3  0/3  0/3  0/3
+test20                                 10 |  0/3  0/3  0/3  0/3  0/3
+
+test21                                  1 |  0/3  0/3  0/3  0/3  0/3
+test21                                  3 |  0/3  0/3  0/3  0/3  0/3
+test21                                 10 |  0/3  0/3  0/3  0/3  0/3
+
+test22                                  1 |  0/3  0/3  0/3  0/3  0/3
+test22                                  3 |  0/3  0/3  0/3  0/3  0/3
+test22                                 10 |  0/3  0/3  0/3  0/3  0/3
+
+test24                                  1 |  0/3  0/3  0/3  0/3  0/3
+test24                                  3 |  0/3  0/3  0/3  0/3  0/3
+test24                                 10 |  0/3  0/3  0/3  0/3  0/3
+
+test26                                  1 |  0/3  0/3  0/3  0/3  0/3
+test26                                  3 |  0/3  0/3  0/3  0/3  0/3
+test26                                 10 |  0/3  0/3  0/3  0/3  0/3
+
+test28                                  1 |  0/3  0/3  0/3  0/3  0/3
+test28                                  3 |  0/3  0/3  0/3  0/3  0/3
+test28                                 10 |  0/3  0/3  0/3  0/3  0/3
+
+test29                                  1 |  3/3  3/3  3/3  3/3  3/3
+test29                                  3 |  3/3  3/3  3/3  3/3  3/3
+test29                                 10 |  3/3  3/3  3/3  3/3  3/3
+
+test3                                   1 |  3/3  3/3  3/3  3/3  3/3
+test3                                   3 |  3/3  3/3  3/3  3/3  3/3
+test3                                  10 |  3/3  3/3  3/3  3/3  3/3
+
+test5                                   1 |  3/3  3/3  3/3  3/3  3/3
+test5                                   3 |  3/3  3/3  3/3  3/3  3/3
+test5                                  10 |  3/3  3/3  3/3  3/3  3/3
+
+test6                                   1 |  0/3  0/3  0/3  0/3  0/3
+test6                                   3 |  0/3  0/3  0/3  0/3  0/3
+test6                                  10 |  0/3  0/3  0/3  0/3  0/3
+
+test8                                   1 |  0/3  0/3  0/3  0/3  0/3
+test8                                   3 |  0/3  0/3  0/3  0/3  0/3
+test8                                  10 |  0/3  0/3  0/3  3/3  3/3
+
+test9                                   1 |  3/3  3/3  3/3  3/3  3/3
+test9                                   3 |  3/3  3/3  3/3  3/3  3/3
+test9                                  10 |  3/3  3/3  3/3  3/3  3/3
+
+test_multi_obstacle_subgoals            1 |  0/3  0/3  0/3  0/3  0/3
+test_multi_obstacle_subgoals            3 |  0/3  0/3  0/3  0/3  0/3
+test_multi_obstacle_subgoals           10 |  0/3  0/3  0/3  0/3  0/3
+
+test_wall                               1 |  0/3  0/3  0/3  0/3  3/3
+test_wall                               3 |  3/3  3/3  3/3  3/3  3/3
+test_wall                              10 |  0/3  0/3  3/3  3/3  3/3
+
+====================================================================================================

@@ -1,0 +1,13 @@
+config,scenario,weight,rep,cost,nodes_expanded,runtime_s,memory_mb,goal_found,nodes_per_sec,stop_reason
+4_new_+lazy,scenario_50links_2barriers,1,0,inf,3877200,270.35038352012634,15712.1,False,14341.38893948105,A* terminated: Memory limit exceeded (16000.1 MB > 16000.0 MB)
+4_new_+lazy,scenario_50links_2barriers,3,0,inf,9034200,312.492635011673,5577.2,False,28910.121352660146,A* terminated: Runtime limit exceeded (300.0s > 300.0s)
+4_new_+lazy,scenario_50links_2barriers,10,0,inf,8870600,306.16264629364014,2180.7,False,28973.488789002105,A* terminated: Runtime limit exceeded (300.0s > 300.0s)
+5_new_full,scenario_50links_2barriers,1,0,95.0,57731,3.218449354171753,95.5,True,17937.52010581403,
+5_new_full,scenario_50links_2barriers,1,1,95.0,57731,3.2565300464630127,95.5,True,17727.765190652204,
+5_new_full,scenario_50links_2barriers,1,2,95.0,57731,3.234649419784546,95.5,True,17847.68378510873,
+5_new_full,scenario_50links_2barriers,3,0,113.0,6345,0.266387939453125,9.0,True,23818.645893000343,
+5_new_full,scenario_50links_2barriers,3,1,113.0,6345,0.26638221740722656,9.0,True,23819.157531451157,
+5_new_full,scenario_50links_2barriers,3,2,113.0,6345,0.2682006359100342,8.9,True,23657.662027797654,
+5_new_full,scenario_50links_2barriers,10,0,124.0,1313120,31.53189969062805,2.3,True,41644.17662378544,
+5_new_full,scenario_50links_2barriers,10,1,124.0,1293520,31.494449138641357,2.1,True,41071.36449047927,
+5_new_full,scenario_50links_2barriers,10,2,124.0,1368020,31.415056228637695,2.3,True,43546.63541085515,

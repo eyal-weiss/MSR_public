@@ -1,0 +1,7 @@
+Table 3 re-run: flat vs hierarchical, scenario_50links_2barriers (50 links)
+medians over 3 hierarchical / 1 flat run(s); runtimes are wall-clock on this machine
+
+  w | Flat (config 4)                  | Hierarchical (config 5): nodes  time  cost  
+  1 | FAIL after 3,877,200 nodes       |    57,731    3.23s    95
+  3 | FAIL after 9,034,200 nodes       |     6,345    0.27s   113
+ 10 | FAIL after 8,870,600 nodes       | 1,313,120   31.49s   124

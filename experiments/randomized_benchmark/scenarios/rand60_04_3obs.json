@@ -1,0 +1,148 @@
+{
+    "run_parameters": {
+        "planner": "Astar",
+        "Astar_weight": 5,
+        "heuristic_Astar_weight": 1.0,
+        "Astar_heuristic": "ObstacleAware",
+        "max_nodes": 10000000,
+        "max_memory_mb": 25000,
+        "max_runtime_seconds": 300,
+        "logging_level": "INFO",
+        "save_path": true,
+        "use_cpp": true,
+        "random_seed": 2029,
+        "relative_move_actuator_cost": 1.0,
+        "lazy_collision_detection": true,
+        "anytime_search": false,
+        "use_automatic_subgoals": true,
+        "segment_timeout_seconds": 15,
+        "use_progressive_restriction": false,
+        "active_links_margin": 2.1,
+        "collision_cache_flag": true,
+        "validate_result": false
+    },
+    "robot": {
+        "type": "MSR_Kinematic_Model",
+        "number_of_links": 60,
+        "scale": 1,
+        "base_position": [
+            0,
+            0,
+            0
+        ],
+        "base_orientation": [
+            1,
+            0,
+            0
+        ],
+        "bent_link_angle_rad": 0.21,
+        "l_dyn": 15,
+        "l_stat": 35,
+        "r_max": 10,
+        "r_min": 8,
+        "actuator_actuation_length": 100,
+        "simplified_actuator": true
+    },
+    "goal": {
+        "position": [
+            1797.7,
+            -117.4,
+            0
+        ],
+        "orientation": [
+            0.997874,
+            -0.065167,
+            0
+        ],
+        "tolerance_radius": 26,
+        "orientation_tolerance_rad": 0.3,
+        "link_id": -1
+    },
+    "environment": {
+        "borders": [
+            -100,
+            3600,
+            -960,
+            960
+        ],
+        "clearance": 1,
+        "obstacles": [
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        1724.191979807068,
+                        -92.19260758720823
+                    ],
+                    [
+                        1791.4045740971933,
+                        -92.19260758720823
+                    ],
+                    [
+                        1791.4045740971933,
+                        -12.451412185885474
+                    ],
+                    [
+                        1724.191979807068,
+                        -12.451412185885474
+                    ]
+                ]
+            },
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        1883.2098169315707,
+                        776.0697709065295
+                    ],
+                    [
+                        1865.8414718050606,
+                        786.4555014758845
+                    ],
+                    [
+                        1859.6562901209807,
+                        798.0513475144472
+                    ],
+                    [
+                        1843.5716177838594,
+                        771.8459999326337
+                    ],
+                    [
+                        1840.0974024789816,
+                        767.4941446956299
+                    ],
+                    [
+                        1872.7729328298053,
+                        745.7813150158299
+                    ],
+                    [
+                        1881.5159516989568,
+                        762.5423946979506
+                    ]
+                ]
+            },
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        1947.492292137627,
+                        156.70879006693298
+                    ],
+                    [
+                        2020.9947972259565,
+                        156.70879006693298
+                    ],
+                    [
+                        2020.9947972259565,
+                        224.54762748503646
+                    ],
+                    [
+                        1947.492292137627,
+                        224.54762748503646
+                    ]
+                ]
+            }
+        ],
+        "quick_collision_detection": true
+    }
+}

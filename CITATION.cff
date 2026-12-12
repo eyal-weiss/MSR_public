@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "MSR motion-planning simulator: code and data"
+type: software
+license: MIT
+repository-code: "https://github.com/eyal-weiss/MSR_public"
+authors:
+  - family-names: Weiss
+    given-names: Eyal
+  - family-names: Harpaz
+    given-names: Yoav
+  - family-names: Salem
+    given-names: Lior
+  - family-names: Salzman
+    given-names: Oren
+preferred-citation:
+  type: article
+  title: "A Principled Methodology for Motion Planning of Novel Robots: A Case Study on the Multi-Stable Robot"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.03681"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.03681"
+      description: "arXiv preprint"
+  authors:
+    - family-names: Weiss
+      given-names: Eyal
+    - family-names: Harpaz
+      given-names: Yoav
+    - family-names: Salem
+      given-names: Lior
+    - family-names: Salzman
+      given-names: Oren

@@ -1,0 +1,64 @@
+{
+    "run_parameters": {
+        "planner": "Astar",
+        "Astar_weight": 1,
+        "Astar_heuristic": "ObstacleAware",
+        "max_nodes": 5000000,
+        "max_memory_mb": 10000,
+        "max_runtime_seconds": 600,
+        "use_cpp": true,
+        "random_seed": 42,
+        "collision_cache_flag": true,
+        "use_automatic_subgoals": true
+    },
+    "robot": {
+        "type": "MSR_Kinematic_Model",
+        "number_of_links": 30,
+        "scale": 1.0,
+        "base_position": [0, 0, 0],
+        "base_orientation": [1, 0, 0],
+        "initial_state": null,
+        "initial_actuator_link": 0,
+        "initial_actuator_right": true,
+        "bent_link_angle_rad": 0.21,
+        "l_dyn": 15,
+        "l_stat": 35,
+        "r_max": 10,
+        "r_min": 8
+    },
+    "environment": {
+        "clearance": 1,
+        "borders": [-100, 2200, -500, 500],
+        "obstacles": [
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [850, -400],
+                    [850, 50],
+                    [900, 50],
+                    [900, -400],
+                    [850, -400]
+                ]
+            },
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [1350, -50],
+                    [1350, 400],
+                    [1400, 400],
+                    [1400, -50],
+                    [1350, -50]
+                ]
+            }
+        ],
+        "quick_collision_detection": true
+    },
+    "goal": {
+        "position": [1800, 100, 0],
+        "orientation": [0, 0, 0],
+        "tolerance_radius": 26,
+        "orientation_tolerance_rad": 0.3
+    },
+    "partial_abstraction": { "number_of_links": 0, "check_end_effector": false, "randomly_select_link": false },
+    "parallel_parameters": { "use_parallel_runner": false, "execution_threads": 4 }
+}

@@ -1,0 +1,265 @@
+{
+    "run_parameters": {
+        "planner": "Astar",
+        "Astar_weight": 1,
+        "heuristic_Astar_weight": 1.0,
+        "Astar_heuristic": "ObstacleAware",
+        "max_nodes": 10000000,
+        "max_memory_mb": 25000,
+        "max_runtime_seconds": 300,
+        "logging_level": "INFO",
+        "save_path": true,
+        "use_cpp": true,
+        "random_seed": 42,
+        "relative_move_actuator_cost": 1,
+        "lazy_collision_detection": true,
+        "anytime_search": false
+    },
+    "robot": {
+        "type": "MSR_Kinematic_Model",
+        "number_of_links": 35,
+        "scale": 1,
+        "base_position": [
+            0,
+            0,
+            0
+        ],
+        "base_orientation": [
+            1,
+            0,
+            0
+        ],
+        "bent_link_angle_rad": 0.21,
+        "l_dyn": 15,
+        "l_stat": 35,
+        "r_max": 10,
+        "r_min": 8,
+        "actuator_actuation_length": 100
+    },
+    "goal": {
+        "position": [
+            900,
+            -100,
+            0
+        ],
+        "orientation": [
+            1,
+            0,
+            0
+        ],
+        "tolerance_radius": 30,
+        "orientation_tolerance_rad": 0.3,
+        "link_id": -1
+    },
+    "environment": {
+        "borders": [
+            -100,
+            1540,
+            -560,
+            560
+        ],
+        "clearance": 1,
+        "obstacles": [
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        415.0,
+                        125.0,
+                        0
+                    ],
+                    [
+                        485.0,
+                        125.0,
+                        0
+                    ],
+                    [
+                        485.0,
+                        175.0,
+                        0
+                    ],
+                    [
+                        415.0,
+                        175.0,
+                        0
+                    ]
+                ]
+            },
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        520.0,
+                        -195.0,
+                        0
+                    ],
+                    [
+                        580.0,
+                        -195.0,
+                        0
+                    ],
+                    [
+                        580.0,
+                        -125.0,
+                        0
+                    ],
+                    [
+                        520.0,
+                        -125.0,
+                        0
+                    ]
+                ]
+            },
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        610.0,
+                        155.0,
+                        0
+                    ],
+                    [
+                        690.0,
+                        155.0,
+                        0
+                    ],
+                    [
+                        690.0,
+                        205.0,
+                        0
+                    ],
+                    [
+                        610.0,
+                        205.0,
+                        0
+                    ]
+                ]
+            },
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        675.0,
+                        -170.0,
+                        0
+                    ],
+                    [
+                        725.0,
+                        -170.0,
+                        0
+                    ],
+                    [
+                        725.0,
+                        -110.0,
+                        0
+                    ],
+                    [
+                        675.0,
+                        -110.0,
+                        0
+                    ]
+                ]
+            },
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        765.0,
+                        125.0,
+                        0
+                    ],
+                    [
+                        835.0,
+                        125.0,
+                        0
+                    ],
+                    [
+                        835.0,
+                        195.0,
+                        0
+                    ],
+                    [
+                        765.0,
+                        195.0,
+                        0
+                    ]
+                ]
+            },
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        820.0,
+                        -205.0,
+                        0
+                    ],
+                    [
+                        880.0,
+                        -205.0,
+                        0
+                    ],
+                    [
+                        880.0,
+                        -155.0,
+                        0
+                    ],
+                    [
+                        820.0,
+                        -155.0,
+                        0
+                    ]
+                ]
+            },
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        925.0,
+                        100.0,
+                        0
+                    ],
+                    [
+                        975.0,
+                        100.0,
+                        0
+                    ],
+                    [
+                        975.0,
+                        180.0,
+                        0
+                    ],
+                    [
+                        925.0,
+                        180.0,
+                        0
+                    ]
+                ]
+            },
+            {
+                "type": "Polygon",
+                "vertices": [
+                    [
+                        1015.0,
+                        -180.0,
+                        0
+                    ],
+                    [
+                        1085.0,
+                        -180.0,
+                        0
+                    ],
+                    [
+                        1085.0,
+                        -120.0,
+                        0
+                    ],
+                    [
+                        1015.0,
+                        -120.0,
+                        0
+                    ]
+                ]
+            }
+        ]
+    }
+}
